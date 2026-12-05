@@ -18,6 +18,14 @@ flowchart LR
 
 The onboard RW007 transport joins a 2.4 GHz AP, obtains DHCP, and posts real sensor telemetry over TLS 1.2 using ECDHE-RSA-AES128-GCM-SHA256 with a pinned local CA. A Caddy terminator reverse-proxies HTTPS to FastAPI; the board’s authenticated 64 KB audio-window POST is accepted by the backend. The firmware has a bounded telemetry queue and post-recovery drain; a 30 s AP outage trial reconnected and drained without losing an accepted event. Ten real microphone-to-app trials are complete: 10/10 local notifications, capture-to-notification min 1.166 s, median 6.2705 s, mean 7.211 s, p95/max 15.815 s.
 
+### Wiring and pin map
+
+![Wiring and pin diagram](wiring-pin-diagram.svg)
+
+The diagram records the verified sensor, audio, display, button, buzzer, and
+RW007 mappings. Pin-level evidence is in `docs/board-inventory.md`; the RW007
+transport sequence is in `docs/connectivity-port-plan.md`.
+
 ## 3. Component inventory
 
 | Component | Verified use |
@@ -46,7 +54,7 @@ Five FreeRTOS tasks are created:
 | Local UI | 3 | 256 | LCD pages, matrix colours, keys, buzzer |
 | Health | 1 | 256 | 1 Hz heap/stack/health logging |
 
-Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM audio window); 146,232 B of 1,048,576 B flash. A 600 s soak collected 595 health samples with 8,424 B minimum free of 24,576 B FreeRTOS heap, stack high-water 96/230/132/342/113 words (Sensors/Audio/Network/LocalUI/Health), 264 HTTP 200 responses, 82 accepted audio windows, 0 audio DMA errors, and 0 reboots. Max wake delay was 0/9/0/4/507 ms; the lowest-priority health task is delayed by USB logging and network activity. Tick is 1 kHz; the sensor bus uses a FreeRTOS mutex shared with the codec.
+Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM audio window); 147,128 B of 1,048,576 B flash. A 600 s soak collected 595 health samples with 8,424 B minimum free of 24,576 B FreeRTOS heap, stack high-water 96/230/132/342/113 words (Sensors/Audio/Network/LocalUI/Health), 264 HTTP 200 responses, 82 accepted audio windows, 0 audio DMA errors, and 0 reboots. Max wake delay was 0/9/0/4/507 ms; the lowest-priority health task is delayed by USB logging and network activity. Tick is 1 kHz; the sensor bus uses a FreeRTOS mutex shared with the codec. Telemetry now computes `tilt_deg` from ICM20608 raw acceleration and reports the measured RW007 RSSI; both were previously hardcoded.
 
 ### Audio
 
@@ -81,14 +89,18 @@ Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM a
 - Only bounded triggered windows are intended for upload; the backend processes audio in memory and does not persist raw audio.
 - The local bench bridge and debug HTTP path are development aids, not a deployment design.
 
-## 8. Remaining or optional work
+## 8. Remaining required work
 
-1. Speech/music/silence confusers and a larger independent test set.
-2. Longer FreeRTOS heap/stack/timing soak and worst-case latency measurement.
-3. Live-motion physical-fixture footage. Release tag `v1.0.0-bca182` is created; the repository includes an emulator recording and a photo-based physical cut (real board photographs plus the app recording).
+1. **Common-confuser evaluation.** The PDF requires speech, music, household-noise, and silence tests; the current 20+20 set covers cry and selected non-cry ESC-50 classes only. Add the confuser set, report false positives/negatives, and retune the threshold if needed.
+2. **Controlled sensor-change trials.** Demonstrate timestamped humidity, light/proximity, and tilt changes against a reference where available.
+3. **Live board and phone video.** Replace the photo-based physical cut with a continuous recording of the real board and a physical phone showing notification, history, acknowledgement, controls, and Wi-Fi loss/recovery.
+4. **Microphone decision.** The PDF asks for an external microphone/audio-capture module; the current build uses the onboard ES8388 electret and leaves CN3 empty. Test CN3 or obtain instructor confirmation and record it.
+5. **Submission tag.** `v1.0.0-bca182` points to commit `8c3750e`; HEAD is five commits later. Create a new final tag after the last submission commit.
+
+Optional: longer outdoor soak, storage/RTC validation, and a larger independent classifier set.
 
 ## 9. Conclusion
 
 The prototype now demonstrates the complete local service path: STM32Cube/FreeRTOS firmware reads the onboard sensors and microphone, RW007 joins Wi-Fi and obtains DHCP, mbedTLS verifies a pinned CA and negotiates TLS 1.2 AES-GCM, Caddy terminates HTTPS, FastAPI stores readings/events and runs YAMNet, and the Android app shows live state, history, acknowledgement, and local cry notifications. The classifier has a reproducible held-out evaluation, and the firmware upload, outage queue, and Android build have direct evidence.
 
-The capture-to-notification path is verified with ten real onboard-microphone trials and ten local Android notifications, and FCM delivery is verified with ten additional backend events. The Android app, classifier evaluation, TLS transport, queue recovery, and documentation are in the repository. The local display, buttons, buzzer, and audio-reactive LEDs are implemented; longer soak testing and live-motion footage remain optional. The prototype is educational and is not a medical or safety-certified monitor.
+The capture-to-notification path is verified with ten real onboard-microphone trials and ten local Android notifications, and FCM delivery is verified with ten additional backend events. The Android app, classifier evaluation, TLS transport, queue recovery, and documentation are in the repository. The local display, buttons, buzzer, and audio-reactive LEDs are implemented. The required common-confuser evaluation, controlled sensor-change trials, external-microphone decision, and live board/phone video remain to be recorded; longer soak testing is optional. The prototype is educational and is not a medical or safety-certified monitor.

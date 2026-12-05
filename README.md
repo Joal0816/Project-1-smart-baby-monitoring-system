@@ -116,7 +116,7 @@ gcc -std=c11 -Wall -Wextra -Werror -pedantic -Ifirmware/include firmware/src/ale
 .\test-alert-logic.exe
 ```
 
-Backend tests are in `backend/tests/`; install `backend/requirements.txt` and `pytest` before running them. Actual model accuracy, push latency, sensor readings, FreeRTOS timing, and board bring-up remain evidence to collect on configured services and hardware; see `docs/evaluation.md`.
+Backend tests are in `backend/tests/`; install `backend/requirements.txt` and `pytest` before running them. Classifier evaluation, notification latency, sensor readings, FreeRTOS timing, TLS, and outage recovery are recorded in `docs/evaluation.md`, `docs/ml-evaluation.md`, and `docs/test-evidence.md`. Remaining evidence: common-confuser evaluation, controlled sensor-change trials, the external-microphone decision, live board/phone video, board revision, and storage validation.
 
 ## Evaluation and deliverables
 

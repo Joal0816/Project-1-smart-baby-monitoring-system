@@ -37,7 +37,7 @@ The I²C scan also found the ES8388 codec at `0x10` on the AP3216C/ICM20608 bus.
 
 The next audio step is to upload or stream this bounded window to the classifier; live microphone capture, the activity gate, and the 2 s buffer are verified.
 
-## Classifier evaluation protocol (not yet executed)
+## Classifier evaluation protocol (executed; results in ml-evaluation.md)
 
 - **Model**: pretrained YAMNet via TensorFlow Hub, class index for `baby cry, infant cry`; cited as a public AudioSet model. Backend inference is chosen because the YAMNet/TensorFlow runtime does not fit the STM32F407 flash/RAM budget; the firmware only uploads bounded 2 s mono PCM16 windows.
 - **Candidate data**: ESC-50 `crying_baby` clips (40 × 5 s, CC BY-NC 3.0) for cry examples and non-cry ESC-50 classes for background; record the dataset URL, licence, class balance, and exact file list. Any speech/music/household-noise confusers must come from a separately licensed source and be documented.

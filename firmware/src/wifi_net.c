@@ -24,6 +24,7 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
+#include <math.h>
 
 #if __has_include("wifi_config.local.h")
 #include "wifi_config.local.h"
@@ -53,6 +54,7 @@ static uint16_t wifi_seq;
 static bool wifi_joined;
 static uint32_t wifi_tx_frames;
 static uint32_t wifi_rx_frames;
+static int32_t wifi_rssi_dbm = -127;
 static bool wifi_connect_seen;
 static uint8_t wifi_mac[6] = {0x02, 0x52, 0x57, 0x30, 0x30, 0x31};
 static volatile SensorSnapshot latest_sensors;
@@ -558,8 +560,8 @@ static err_t http_connected(void *arg, struct altcp_pcb *pcb, err_t err)
         audio_pump(pcb);
         return ERR_OK;
     }
-    char body[512];
-    char request[768];
+    char body[640];
+    char request[960];
     char metrics[320];
     char faults[128];
     SensorSnapshot s;
@@ -608,7 +610,16 @@ static err_t http_connected(void *arg, struct altcp_pcb *pcb, err_t err)
         strncat(faults, "\"proximity\",", sizeof(faults) - strlen(faults) - 1);
     }
     if (s.motion_valid) {
-        ADD_METRIC("\"tilt_deg\":0,");
+        const float ax = (float)s.accel_raw[0] / 16384.0f;
+        const float ay = (float)s.accel_raw[1] / 16384.0f;
+        const float az = (float)s.accel_raw[2] / 16384.0f;
+        const float magnitude = sqrtf(ax * ax + ay * ay + az * az);
+        if (magnitude > 0.01f) {
+            const float tilt = acosf(az / magnitude) * 57.2957795f;
+            ADD_METRIC("\"tilt_deg\":%d,", (int)(tilt + 0.5f));
+        } else {
+            ADD_METRIC("\"tilt_deg\":0,");
+        }
     } else {
         strncat(faults, "\"motion\",", sizeof(faults) - strlen(faults) - 1);
     }
@@ -619,9 +630,10 @@ static err_t http_connected(void *arg, struct altcp_pcb *pcb, err_t err)
     format_captured_at(captured_at, sizeof(captured_at));
     snprintf(body, sizeof(body),
              "{\"captured_at\":\"%s\",\"sequence\":%lu,"
-             "%s\"wifi_rssi_dbm\":-62,\"firmware_version\":\"rw007-tls\","
+             "%s\"wifi_rssi_dbm\":%ld,\"firmware_version\":\"rw007-tls\","
              "\"sensor_faults\":[%s]}",
-             captured_at, (unsigned long)sequence, metrics, faults);
+             captured_at, (unsigned long)sequence, metrics,
+             (long)wifi_rssi_dbm, faults);
 #ifdef MONITOR_DEVICE_TOKEN
     snprintf(request, sizeof(request),
              "POST /api/v1/devices/%s/telemetry HTTP/1.1\r\n"
@@ -900,6 +912,7 @@ void wifi_net_run(void)
         if (send_cmd(13, NULL, 0) &&
             read_value(13, rssi_buf, &rssi_len, 5000) && rssi_len >= 4) {
             rssi = (int32_t)get32(rssi_buf);
+            wifi_rssi_dbm = rssi;
             printf("wifi: rssi=%ld dBm\r\n", (long)rssi);
         }
         lwip_init();

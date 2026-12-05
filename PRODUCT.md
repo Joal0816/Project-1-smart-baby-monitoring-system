@@ -40,7 +40,7 @@ The caregiver app should feel friendly and cartoonish, with gentle animations. K
 
 ## Evidence on Hand
 
-The assignment PDF is the requirements source. Device readings, live microphone audio, a 2 s activity-gated window, heap/stack figures, and I2S timing are available. The board pinout is partially verified; classifier accuracy, notification trials, Wi-Fi recovery, display/controls, and report/video evidence are still pending. Any preview readings must be labeled as demo data.
+The assignment PDF is the requirements source. Device readings, live microphone audio, a 2 s activity-gated window, heap/stack figures, I2S timing, the 20+20 classifier evaluation, ten capture-to-notification trials, FCM delivery, TLS, outage recovery, and display/button/buzzer behavior are recorded in `docs/`. Remaining: common-confuser evaluation, controlled sensor-change trials, the external-microphone decision, live board/phone video, board revision, and storage validation. Any preview readings must be labeled as demo data.
 
 ## Product Principles
 

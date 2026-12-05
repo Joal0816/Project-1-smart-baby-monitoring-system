@@ -139,7 +139,8 @@ The board used the verified onboard electret (LINPUT1), `ADCCONTROL3=0x00` (ASDO
 
 With the local Firebase project (`little-monitor`), `google-services.json`, and a service-account key configured outside Git, the backend sent ten distinct test events. `push_sent=1` for all ten, and ten distinct `FCM delivery trial N` titles were present in `adb shell dumpsys notification`. Two API/classifier cry events also produced visible `Likely baby cry detected` FCM notifications. Full setup, event IDs, commands, and limitations: `docs/fcm-setup.md`.
 
-## Not yet evidenced
+## Evidence status reconciliation
 
-- Display, buttons, buzzer, and local acknowledge/mute.
-- Longer FreeRTOS latency/soak testing and worst-case task latency.
+The earlier “not yet evidenced” list is superseded by the local-UI and soak records above and in `docs/evaluation.md`: display rendering, button/mute/buzzer behavior, the 600 s soak, and task wake-delay measurements are recorded. Remaining required evidence is the common-confuser classifier set, controlled sensor-change trials, and the live board/phone video; a longer outdoor soak is optional.
+
+Static analysis: `docs/static-analysis.md` (cppcheck PASSED, no defects).

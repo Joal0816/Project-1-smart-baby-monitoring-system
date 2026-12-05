@@ -72,8 +72,10 @@ static void SensorTask(void *argument)
                                snapshot.light_valid &&
                                snapshot.proximity_valid &&
                                snapshot.motion_valid;
+        const uint32_t heartbeat_sequence = sequence;
+        sequence++;
         const SensorHeartbeat heartbeat = {
-            .sequence = sequence++,
+            .sequence = heartbeat_sequence,
             .captured_tick = xTaskGetTickCount(),
             .sensor_data_available = all_valid ? 1U : 0U,
         };

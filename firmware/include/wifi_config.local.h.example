@@ -7,3 +7,5 @@
  */
 #define MONITOR_WIFI_SSID "replace-with-ssid"
 #define MONITOR_WIFI_PASSWORD "replace-with-password"
+#define MONITOR_DEVICE_ID "rt-spark-01"
+#define MONITOR_DEVICE_TOKEN "replace-with-device-token"
