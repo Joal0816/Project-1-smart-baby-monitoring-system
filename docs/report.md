@@ -92,9 +92,9 @@ Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM a
 
 ## 8. Remaining required work
 
-1. **Controlled sensor-change trials.** Demonstrate timestamped humidity, light/proximity, and tilt changes against a reference where available.
-2. **Live board and phone video.** Replace the photo-based physical cut with a continuous recording of the real board and a physical phone showing notification, history, acknowledgement, controls, and Wi-Fi loss/recovery.
-3. **Microphone decision.** The PDF asks for an external microphone/audio-capture module; the current build uses the onboard ES8388 electret and leaves CN3 empty. Test CN3 or obtain instructor confirmation and record it.
+1. **Controlled sensor-change trials.** Follow `docs/hardware-test-protocol.md`; demonstrate timestamped humidity, light/proximity, and tilt changes against a reference where available.
+2. **Live board and phone video.** Follow `docs/hardware-test-protocol.md` and `docs/demo-script.md`; replace the photo-based cut with a continuous recording of the real board and a physical phone showing notification, history, acknowledgement, controls, and Wi-Fi loss/recovery.
+3. **Microphone decision.** The PDF asks for an external microphone/audio-capture module; the current build uses the onboard ES8388 electret and leaves CN3 empty. Test CN3 or obtain instructor confirmation and record it in `docs/hardware-test-protocol.md`.
 4. **Submission tag.** `v1.0.0-bca182` points to commit `8c3750e`; HEAD is now several commits later. Create a new final tag after the last submission commit.
 
 Optional: longer outdoor soak, storage/RTC validation, and a larger independent classifier set.
