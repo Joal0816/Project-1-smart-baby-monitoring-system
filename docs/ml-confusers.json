@@ -1,0 +1,684 @@
+{
+  "model": "https://tfhub.dev/google/yamnet/1",
+  "window": "16 kHz mono PCM16, highest-RMS 2 s",
+  "thresholds": [
+    0.05,
+    0.35
+  ],
+  "files": [
+    {
+      "file": "music-synthetic-1.wav",
+      "category": "music",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 1.987801243052978e-11,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 1.987801243052978e-11,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "music-synthetic-2.wav",
+      "category": "music",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 3.4694983241934096e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 3.4694983241934096e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "music-synthetic-3.wav",
+      "category": "music",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 5.721641151319734e-14,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 5.721641151319734e-14,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "silence-1.wav",
+      "category": "silence",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "silence-2.wav",
+      "category": "silence",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "silence-3.wav",
+      "category": "silence",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "speech-1.wav",
+      "category": "speech",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 4.5066106402202877e-10,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 4.5066106402202877e-10,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "speech-2.wav",
+      "category": "speech",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 7.915420428616926e-05,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 7.915420428616926e-05,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-100210-A-36.wav",
+      "category": "vacuum_cleaner",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 5.421031801233767e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 5.421031801233767e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-100210-B-36.wav",
+      "category": "vacuum_cleaner",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 1.5230624512696522e-06,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 1.5230624512696522e-06,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-101336-A-30.wav",
+      "category": "door_wood_knock",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 3.0743092338525457e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 3.0743092338525457e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-103995-A-30.wav",
+      "category": "door_wood_knock",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.362727855143021e-06,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.362727855143021e-06,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-13613-A-37.wav",
+      "category": "clock_alarm",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 1.2510014357758337e-06,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 1.2510014357758337e-06,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-137-A-32.wav",
+      "category": "keyboard_typing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.5200216913212614e-10,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.5200216913212614e-10,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-14262-A-37.wav",
+      "category": "clock_alarm",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.7188546027900884e-06,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.7188546027900884e-06,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-17367-A-10.wav",
+      "category": "rain",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.7706769287760835e-06,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.7706769287760835e-06,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-1791-A-26.wav",
+      "category": "laughing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.00015771093603689224,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.00015771093603689224,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-18631-A-23.wav",
+      "category": "breathing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0021455013193190098,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0021455013193190098,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-19111-A-24.wav",
+      "category": "coughing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0008803545497357845,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0008803545497357845,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-19118-A-24.wav",
+      "category": "coughing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.00018333950720261782,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.00018333950720261782,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-20545-A-28.wav",
+      "category": "snoring",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.1728509125296114e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.1728509125296114e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-21189-A-10.wav",
+      "category": "rain",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 5.999008863000199e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 5.999008863000199e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-21896-A-35.wav",
+      "category": "washing_machine",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 1.211075240092896e-09,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 1.211075240092896e-09,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-23996-A-35.wav",
+      "category": "washing_machine",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0001517219643574208,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0001517219643574208,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-26143-A-21.wav",
+      "category": "sneezing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 9.403463627677411e-05,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 9.403463627677411e-05,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-27403-A-28.wav",
+      "category": "snoring",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 3.96794405332912e-07,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 3.96794405332912e-07,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-28135-A-11.wav",
+      "category": "sea_waves",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.0323379430919886e-05,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.0323379430919886e-05,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-28135-B-11.wav",
+      "category": "sea_waves",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 2.7061556465923786e-05,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 2.7061556465923786e-05,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-29680-A-21.wav",
+      "category": "sneezing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 1.6256253729807213e-05,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 1.6256253729807213e-05,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-30039-A-26.wav",
+      "category": "laughing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.0003888148348778486,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.0003888148348778486,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-30709-A-23.wav",
+      "category": "breathing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 0.001475554658100009,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 0.001475554658100009,
+          "streak": 0
+        }
+      }
+    },
+    {
+      "file": "1-53501-A-32.wav",
+      "category": "keyboard_typing",
+      "scores": {
+        "0.05": {
+          "crying": false,
+          "confidence": 7.083885127795453e-12,
+          "streak": 0
+        },
+        "0.35": {
+          "crying": false,
+          "confidence": 7.083885127795453e-12,
+          "streak": 0
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "threshold": 0.05,
+      "by_category": {
+        "breathing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0021455013193190098
+        },
+        "clock_alarm": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7188546027900884e-06
+        },
+        "coughing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0008803545497357845
+        },
+        "door_wood_knock": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.362727855143021e-06
+        },
+        "keyboard_typing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.5200216913212614e-10
+        },
+        "laughing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0003888148348778486
+        },
+        "music": {
+          "count": 3,
+          "false_positives": 0,
+          "max_confidence": 3.4694983241934096e-07
+        },
+        "rain": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7706769287760835e-06
+        },
+        "sea_waves": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7061556465923786e-05
+        },
+        "silence": {
+          "count": 3,
+          "false_positives": 0,
+          "max_confidence": 0.0
+        },
+        "sneezing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 9.403463627677411e-05
+        },
+        "snoring": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 3.96794405332912e-07
+        },
+        "speech": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 7.915420428616926e-05
+        },
+        "vacuum_cleaner": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 1.5230624512696522e-06
+        },
+        "washing_machine": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0001517219643574208
+        }
+      }
+    },
+    {
+      "threshold": 0.35,
+      "by_category": {
+        "breathing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0021455013193190098
+        },
+        "clock_alarm": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7188546027900884e-06
+        },
+        "coughing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0008803545497357845
+        },
+        "door_wood_knock": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.362727855143021e-06
+        },
+        "keyboard_typing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.5200216913212614e-10
+        },
+        "laughing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0003888148348778486
+        },
+        "music": {
+          "count": 3,
+          "false_positives": 0,
+          "max_confidence": 3.4694983241934096e-07
+        },
+        "rain": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7706769287760835e-06
+        },
+        "sea_waves": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 2.7061556465923786e-05
+        },
+        "silence": {
+          "count": 3,
+          "false_positives": 0,
+          "max_confidence": 0.0
+        },
+        "sneezing": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 9.403463627677411e-05
+        },
+        "snoring": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 3.96794405332912e-07
+        },
+        "speech": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 7.915420428616926e-05
+        },
+        "vacuum_cleaner": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 1.5230624512696522e-06
+        },
+        "washing_machine": {
+          "count": 2,
+          "false_positives": 0,
+          "max_confidence": 0.0001517219643574208
+        }
+      }
+    }
+  ]
+}

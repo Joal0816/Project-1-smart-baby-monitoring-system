@@ -48,7 +48,24 @@ At 0.05:
 
 At 0.35, `1-187207-A-20.wav` is also missed. No non-cry clip in this test set produced a false positive.
 
-The low selected threshold reflects the small validation set and the absence of speech/music/silence confusers in it. The backend default remains 0.35 as a conservative margin; this choice must be re-evaluated once broader confusers are tested.
+The low selected threshold reflects the small validation set and the absence of speech/music/silence confusers in it. The backend default remains 0.35 as a conservative margin.
+
+## Common-confuser check (2026-12-05)
+
+A separate 32-clip set was evaluated with the same 16 kHz mono PCM16,
+highest-RMS 2 s window and two-adjacent-frame rule:
+
+- 10 ESC-50 human-vocal clips (laughing, coughing, sneezing, breathing, snoring)
+- 14 ESC-50 household clips (rain, sea waves, vacuum, washing machine, keyboard, alarm, door knock)
+- 2 Windows SAPI speech clips
+- 3 synthesized tonal music clips
+- 3 digital-silence clips
+
+At both 0.05 and 0.35, **0/32 clips produced a false cry confirmation**. The
+highest cry score was 0.0021 (breathing); all other categories were at or below
+0.0009. Full per-clip results are in `docs/ml-confusers.md` and
+`docs/ml-confusers.json`; the protocol and limitations are in
+`docs/ml-confusers-protocol.md`.
 
 ## Deployment rationale
 
@@ -59,7 +76,7 @@ The low selected threshold reflects the small validation set and the absence of 
 ## Limitations and next checks
 
 - ESC-50 is small and source-dependent; these results are not a claim of real-world accuracy.
-- Speech, music, and silence were not included in this 20/20 run. Add them as a separate confuser set before freezing the threshold.
+- The separate confuser set uses TTS speech, synthetic tonal music, ESC-50 household clips, and digital silence; it is not a broad real-world speech/music corpus.
 - The max-RMS window selection is label-free but may overstate performance versus a fixed centrefold window.
 - No confidence calibration or cross-dataset validation has been performed.
 - The live microphone path is verified, but live cry recordings and backend upload latency are not yet part of the 20/20 evidence.

@@ -141,6 +141,6 @@ With the local Firebase project (`little-monitor`), `google-services.json`, and 
 
 ## Evidence status reconciliation
 
-The earlier “not yet evidenced” list is superseded by the local-UI and soak records above and in `docs/evaluation.md`: display rendering, button/mute/buzzer behavior, the 600 s soak, and task wake-delay measurements are recorded. Remaining required evidence is the common-confuser classifier set, controlled sensor-change trials, and the live board/phone video; a longer outdoor soak is optional.
+The earlier “not yet evidenced” list is superseded by the local-UI and soak records above and in `docs/evaluation.md`: display rendering, button/mute/buzzer behavior, the 600 s soak, and task wake-delay measurements are recorded. The common-confuser check is complete: 32 clips, 0 false cry confirmations at 0.05 and 0.35 (highest score 0.0021); see `docs/ml-confusers.md`. Remaining required evidence is controlled sensor-change trials and the live board/phone video; a longer outdoor soak is optional.
 
 Static analysis: `docs/static-analysis.md` (cppcheck PASSED, no defects).

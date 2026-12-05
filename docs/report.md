@@ -71,7 +71,8 @@ Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM a
 - Decision rule: threshold plus two adjacent YAMNet frames; default threshold 0.35.
 - Backend stores readings, events, acknowledgements, and inference status in SQLite; 15 backend tests pass.
 - Held-out ESC-50 evaluation: 20 unseen cry + 20 unseen non-cry clips, source-disjoint; test precision 1.000, recall 0.850, F1 0.919 at threshold 0.05; precision 1.000, recall 0.800, F1 0.889 at default 0.35; zero false positives in this set. See `docs/ml-evaluation.md`.
-- Limitations: ESC-50 is small and source-dependent; speech, music, and silence confusers were not included; the max-RMS window selection may overstate performance.
+- Common-confuser check: 32 clips covering human vocalizations, ESC-50 household noise, TTS speech, synthesized tonal music, and digital silence. At both 0.05 and 0.35, 0/32 produced a false cry confirmation; highest score 0.0021. See `docs/ml-confusers.md`.
+- Limitations: ESC-50 is small and source-dependent; the speech/music confusers are TTS/synthetic rather than a broad corpus; the max-RMS window selection may overstate performance.
 
 ## 6. Android app
 
@@ -91,11 +92,10 @@ Latest measured UI build: 74,124 B of 131,072 B main SRAM (plus the 64 KiB CCM a
 
 ## 8. Remaining required work
 
-1. **Common-confuser evaluation.** The PDF requires speech, music, household-noise, and silence tests; the current 20+20 set covers cry and selected non-cry ESC-50 classes only. Add the confuser set, report false positives/negatives, and retune the threshold if needed.
-2. **Controlled sensor-change trials.** Demonstrate timestamped humidity, light/proximity, and tilt changes against a reference where available.
-3. **Live board and phone video.** Replace the photo-based physical cut with a continuous recording of the real board and a physical phone showing notification, history, acknowledgement, controls, and Wi-Fi loss/recovery.
-4. **Microphone decision.** The PDF asks for an external microphone/audio-capture module; the current build uses the onboard ES8388 electret and leaves CN3 empty. Test CN3 or obtain instructor confirmation and record it.
-5. **Submission tag.** `v1.0.0-bca182` points to commit `8c3750e`; HEAD is five commits later. Create a new final tag after the last submission commit.
+1. **Controlled sensor-change trials.** Demonstrate timestamped humidity, light/proximity, and tilt changes against a reference where available.
+2. **Live board and phone video.** Replace the photo-based physical cut with a continuous recording of the real board and a physical phone showing notification, history, acknowledgement, controls, and Wi-Fi loss/recovery.
+3. **Microphone decision.** The PDF asks for an external microphone/audio-capture module; the current build uses the onboard ES8388 electret and leaves CN3 empty. Test CN3 or obtain instructor confirmation and record it.
+4. **Submission tag.** `v1.0.0-bca182` points to commit `8c3750e`; HEAD is now several commits later. Create a new final tag after the last submission commit.
 
 Optional: longer outdoor soak, storage/RTC validation, and a larger independent classifier set.
 
@@ -103,4 +103,4 @@ Optional: longer outdoor soak, storage/RTC validation, and a larger independent 
 
 The prototype now demonstrates the complete local service path: STM32Cube/FreeRTOS firmware reads the onboard sensors and microphone, RW007 joins Wi-Fi and obtains DHCP, mbedTLS verifies a pinned CA and negotiates TLS 1.2 AES-GCM, Caddy terminates HTTPS, FastAPI stores readings/events and runs YAMNet, and the Android app shows live state, history, acknowledgement, and local cry notifications. The classifier has a reproducible held-out evaluation, and the firmware upload, outage queue, and Android build have direct evidence.
 
-The capture-to-notification path is verified with ten real onboard-microphone trials and ten local Android notifications, and FCM delivery is verified with ten additional backend events. The Android app, classifier evaluation, TLS transport, queue recovery, and documentation are in the repository. The local display, buttons, buzzer, and audio-reactive LEDs are implemented. The required common-confuser evaluation, controlled sensor-change trials, external-microphone decision, and live board/phone video remain to be recorded; longer soak testing is optional. The prototype is educational and is not a medical or safety-certified monitor.
+The capture-to-notification path is verified with ten real onboard-microphone trials and ten local Android notifications, and FCM delivery is verified with ten additional backend events. The Android app, classifier evaluation, TLS transport, queue recovery, and documentation are in the repository. The local display, buttons, buzzer, and audio-reactive LEDs are implemented. The common-confuser evaluation is complete (0/32 false cry confirmations at 0.05 and 0.35). Controlled sensor-change trials, the external-microphone decision, and live board/phone video remain to be recorded; longer soak testing is optional. The prototype is educational and is not a medical or safety-certified monitor.
